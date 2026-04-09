@@ -1,0 +1,5 @@
+.slack_tokens.env
+.user_cache.json
+.claude/
+docker-compose.yml
+openshift/

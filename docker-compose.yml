@@ -1,0 +1,12 @@
+services:
+  slack-mcp:
+    image: slack-mcp:latest
+    env_file:
+      - .slack_tokens.env
+    environment:
+      - LOGS_CHANNEL_ID=C04591CFW0K
+      - MCP_TRANSPORT=streamable-http
+      - FASTMCP_HOST=0.0.0.0
+    ports:
+      - "8888:8000"
+    restart: unless-stopped

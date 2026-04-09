@@ -32,13 +32,13 @@ async def make_request(
     url: str, method: str = "POST", payload: dict[str, Any] | None = None
 ) -> dict[str, Any] | None:
     if MCP_TRANSPORT == "stdio":
-        xoxc_token = os.environ["SLACK_XOXC_TOKEN"]
-        xoxd_token = os.environ["SLACK_XOXD_TOKEN"]
+        xoxc_token = os.environ.get("SLACK_XOXC_TOKEN") or os.environ.get("SLACK_MCP_XOXC_TOKEN", "")
+        xoxd_token = os.environ.get("SLACK_XOXD_TOKEN") or os.environ.get("SLACK_MCP_XOXD_TOKEN", "")
         user_agent = "MCP-Server/1.0"
     else:
         request_headers = mcp.get_context().request_context.request.headers
-        xoxc_token = request_headers["X-Slack-Web-Token"]
-        xoxd_token = request_headers["X-Slack-Cookie-Token"]
+        xoxc_token = request_headers.get("X-Slack-Web-Token") or os.environ.get("SLACK_XOXC_TOKEN") or os.environ.get("SLACK_MCP_XOXC_TOKEN", "")
+        xoxd_token = request_headers.get("X-Slack-Cookie-Token") or os.environ.get("SLACK_XOXD_TOKEN") or os.environ.get("SLACK_MCP_XOXD_TOKEN", "")
         user_agent = request_headers.get("User-Agent", "MCP-Server/1.0")
 
     headers = {
